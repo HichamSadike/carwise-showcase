@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarWise — App & Dashboard Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1B2A3D;
+            --navy-light: #243447;
+            --gold: #C8A84E;
+            --gold-light: #D4B96A;
+            --orange: #FF6B35;
+            --orange-light: #FF8C5A;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-400: #94A3B8;
+            --gray-600: #475569;
+            --gray-800: #1E293B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--gray-800);
+            overflow-x: hidden;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, #0F1923 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 168, 78, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.06) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            text-align: center;
+            line-height: 1.05;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.35rem);
+            color: var(--gray-400);
+            margin-top: 1.5rem;
+            text-align: center;
+            font-weight: 400;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-nav {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-nav a {
+            padding: 0.875rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-400);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .badge-orange {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--orange);
+        }
+
+        .badge-navy {
+            background: rgba(27, 42, 61, 0.08);
+            color: var(--navy);
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* ─── APP SHOWCASE ─── */
+        .app-section {
+            background: var(--gray-50);
+        }
+
+        .app-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .app-feature {
+            text-align: center;
+        }
+
+        .app-feature-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--gray-800);
+        }
+
+        .app-feature-desc {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .phone-frame {
+            position: relative;
+            max-width: 280px;
+            margin: 0 auto;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15), 0 5px 20px rgba(0,0,0,0.08);
+            border: 8px solid #1a1a1a;
+            background: #1a1a1a;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background: #1a1a1a;
+            border-radius: 0 0 16px 16px;
+            z-index: 2;
+        }
+
+        .phone-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 28px;
+        }
+
+        /* ─── PHONE CAROUSEL ─── */
+        .phone-carousel-section {
+            background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%);
+            padding: 4rem 0 6rem;
+            overflow: hidden;
+        }
+
+        .phone-scroll-track {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 4rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .phone-scroll-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .phone-scroll-item {
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            text-align: center;
+        }
+
+        .phone-scroll-item .phone-frame {
+            max-width: 240px;
+        }
+
+        .phone-scroll-item .label {
+            margin-top: 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-800);
+        }
+
+        .phone-scroll-item .sublabel {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            margin-top: 0.25rem;
+        }
+
+        /* ─── DASHBOARD SHOWCASE ─── */
+        .dashboard-section {
+            background: var(--navy);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-section::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(200, 168, 78, 0.04) 0%, transparent 60%);
+            top: -400px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dashboard-section .section-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .dashboard-section .section-badge {
+            background: rgba(200, 168, 78, 0.15);
+            color: var(--gold);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .dashboard-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .dashboard-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .dashboard-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .dashboard-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dashboard-item:hover .dashboard-item-overlay {
+            opacity: 1;
+        }
+
+        .dashboard-item-overlay h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .dashboard-item-overlay p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 0.25rem;
+        }
+
+        .dashboard-hero-img {
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ─── FEATURES LIST ─── */
+        .features-section {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 16px;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+            border-color: var(--orange);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .icon-orange { background: rgba(255, 107, 53, 0.1); }
+        .icon-navy { background: rgba(27, 42, 61, 0.08); }
+        .icon-gold { background: rgba(200, 168, 78, 0.12); }
+        .icon-green { background: rgba(34, 197, 94, 0.1); }
+
+        .feature-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.85rem;
+        }
+
+        footer .logo-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        footer .logo-text span {
+            color: var(--gold);
+        }
+
+        /* ─── LIGHTBOX ─── */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            cursor: zoom-out;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 640px) {
+            section {
+                padding: 4rem 1.25rem;
+            }
+            .phone-scroll-track {
+                padding: 2rem 1.5rem;
+                gap: 1.25rem;
+            }
+            .phone-scroll-item .phone-frame {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="images/app-icon.jpg" alt="CarWise" class="hero-logo">
+        <h1>Alles voor jouw auto.<br>In één <span>app</span>.</h1>
+        <p class="hero-sub">CarWise verbindt autorijders met garages. Afspraken plannen, onderhoud bijhouden en reviews lezen — makkelijker dan ooit.</p>
+        <div class="hero-nav">
+            <a href="#app" class="btn-primary">Bekijk de App</a>
+            <a href="#dashboard" class="btn-secondary">Garage Portaal</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6 6 6-6"/></svg>
+        </div>
+    </section>
+
+    <!-- APP SHOWCASE: KEY SCREENS -->
+    <section class="app-section" id="app">
+        <div class="section-header">
+            <span class="section-badge badge-orange">Mobiele App</span>
+            <h2>Jouw garage, altijd bij de hand</h2>
+            <p>Vind garages in de buurt, plan een afspraak, beheer je auto's en houd al je onderhoud bij — alles vanuit je telefoon.</p>
+        </div>
+        <div class="app-features">
+            <div class="app-feature">
+                <div class="app-feature-title">Zoek & Boek</div>
+                <div class="app-feature-desc">Vind garages op service, locatie of beschikbaarheid. Direct een afspraak plannen.</div>
+                <div class="phone-frame">
+                    <img src="images/app-search.jpg" alt="Garages zoeken" loading="lazy">
+                </div>
+            </div>
+            <div class="app-feature">
+                <div class="app-feature-title">Persoonlijk Dashboard</div>
+                <div class="app-feature-desc">Je eerstvolgende afspraak, services in de buurt en je auto-status in één overzicht.</div>
+                <div class="phone-frame">
+                    <img src="images/app-home.jpg" alt="Home dashboard" loading="lazy">
+                </div>
+            </div>
+            <div class="app-feature">
+                <div class="app-feature-title">Onderhoudshistorie</div>
+                <div class="app-feature-desc">Complete tijdlijn van alle beurten, keuringen en reparaties per voertuig.</div>
+                <div class="phone-frame">
+                    <img src="images/app-onderhoud.jpg" alt="Onderhoudshistorie" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHONE CAROUSEL: ALL SCREENS -->
+    <section class="phone-carousel-section">
+        <div class="section-header">
+            <span class="section-badge badge-orange">Alle Schermen</span>
+            <h2>Een compleet platform</h2>
+            <p>Van zoeken tot beoordelen — de hele klantreis in je broekzak.</p>
+        </div>
+        <div class="phone-scroll-track">
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-home.jpg" alt="Home" loading="lazy"></div>
+                <div class="label">Home</div>
+                <div class="sublabel">Overzicht & services</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-search.jpg" alt="Zoeken" loading="lazy"></div>
+                <div class="label">Zoeken</div>
+                <div class="sublabel">Garages vinden</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-kaart.jpg" alt="Kaart" loading="lazy"></div>
+                <div class="label">Kaart</div>
+                <div class="sublabel">Garages op de kaart</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-mijn-autos.jpg" alt="Mijn Auto's" loading="lazy"></div>
+                <div class="label">Mijn Auto's</div>
+                <div class="sublabel">Voertuigbeheer</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-onderhoud.jpg" alt="Onderhoud" loading="lazy"></div>
+                <div class="label">Onderhoud</div>
+                <div class="sublabel">Complete historie</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-afspraken-upcoming.jpg" alt="Afspraken" loading="lazy"></div>
+                <div class="label">Afspraken</div>
+                <div class="sublabel">Aankomende services</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-afspraken-past.jpg" alt="Geschiedenis" loading="lazy"></div>
+                <div class="label">Geschiedenis</div>
+                <div class="sublabel">Afgeronde afspraken</div>
+            </div>
+            <div class="phone-scroll-item">
+                <div class="phone-frame"><img src="images/app-afspraak-details.jpg" alt="Details" loading="lazy"></div>
+                <div class="label">Details</div>
+                <div class="sublabel">Afspraak informatie</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SHOWCASE -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="section-header">
+            <span class="section-badge">Garage Portaal</span>
+            <h2>Het commandocentrum voor garages</h2>
+            <p>Beheer afspraken, services, beschikbaarheid en klantreviews vanuit één overzichtelijk dashboard.</p>
+        </div>
+        <div class="dashboard-grid">
+            <div class="dashboard-item dashboard-hero-img" onclick="openLightbox(this)">
+                <img src="images/dashboard-home.jpg" alt="Dashboard overzicht" loading="lazy">
+                <div class="dashboard-item-overlay">
+                    <h3>Dashboard</h3>
+                    <p>Overzicht van afspraken, reviews en garage-informatie</p>
+                </div>
+            </div>
+            <div class="dashboard-two-col">
+                <div class="dashboard-item" onclick="openLightbox(this)">
+                    <img src="images/dashboard-afspraken.jpg" alt="Afspraken kalender" loading="lazy">
+                    <div class="dashboard-item-overlay">
+                        <h3>Afspraken</h3>
+                        <p>Weekoverzicht met kleurcodes per status</p>
+                    </div>
+                </div>
+                <div class="dashboard-item" onclick="openLightbox(this)">
+                    <img src="images/dashboard-beschikbaarheid.jpg" alt="Beschikbaarheid" loading="lazy">
+                    <div class="dashboard-item-overlay">
+                        <h3>Beschikbaarheid</h3>
+                        <p>Tijdslots beheren per dag en week</p>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-two-col">
+                <div class="dashboard-item" onclick="openLightbox(this)">
+                    <img src="images/dashboard-services.jpg" alt="Services" loading="lazy">
+                    <div class="dashboard-item-overlay">
+                        <h3>Services</h3>
+                        <p>Diensten, prijzen en beschikbaarheid beheren</p>
+                    </div>
+                </div>
+                <div class="dashboard-item" onclick="openLightbox(this)">
+                    <img src="images/dashboard-reviews.jpg" alt="Reviews" loading="lazy">
+                    <div class="dashboard-item-overlay">
+                        <h3>Reviews</h3>
+                        <p>Klantbeoordelingen op kwaliteit, eerlijkheid en snelheid</p>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-item dashboard-hero-img" onclick="openLightbox(this)">
+                <img src="images/dashboard-profiel.jpg" alt="Garage profiel" loading="lazy">
+                <div class="dashboard-item-overlay">
+                    <h3>Garage Profiel</h3>
+                    <p>Bedrijfsgegevens, specialisaties en openingstijden</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+        <div class="section-header">
+            <span class="section-badge badge-navy">Waarom CarWise</span>
+            <h2>Alles wat je nodig hebt</h2>
+            <p>Eén platform voor autorijders én garages.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-orange">📍</div>
+                <h3>Garages in de buurt</h3>
+                <p>Zoek op kaart of filter op service en beschikbaarheid.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-navy">📅</div>
+                <h3>Direct boeken</h3>
+                <p>Plan een afspraak in een paar tikken. Bevestiging direct in de app.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-gold">🚗</div>
+                <h3>Voertuigbeheer</h3>
+                <p>Al je auto's op één plek. Kenteken, kilometerstand en APK-status.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-green">⭐</div>
+                <h3>Eerlijke reviews</h3>
+                <p>Beoordeel op kwaliteit, eerlijkheid en snelheid.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-orange">🔧</div>
+                <h3>Onderhoudshistorie</h3>
+                <p>Compleet overzicht van alle beurten en keuringen.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-navy">🏢</div>
+                <h3>Garage Portaal</h3>
+                <p>Dashboard voor garages: afspraken, beschikbaarheid en profiel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo-text">Car<span>Wise</span></div>
+        <p>Slim je auto onderhouden. Slim je garage runnen.</p>
+        <p style="margin-top: 1rem;">© 2026 CarWise. Alle rechten voorbehouden.</p>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
